@@ -57,7 +57,7 @@ def manifest(bundle):
     allowed=set(result["files"])
     excluded={".git",".local","node_modules","__pycache__",".venv",".pytest_cache"}
     actual={p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file()
-            and p.name not in ("MANIFEST.json",MARKER,LEGACY_MARKER)
+            and p.name not in ("MANIFEST.json",MARKER,LEGACY_MARKER,".artifact-policy.json")
             and not excluded.intersection(p.relative_to(bundle).parts)}
     if actual!=allowed: raise ValueError("Состав комплекта изменён. Используйте полный ZIP из Releases.")
     for name,expected in result["files"].items():

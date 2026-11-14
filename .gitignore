@@ -16,3 +16,4 @@ history.jsonl
 connection-checks.json
 *receipt*.json
 meshy_output/
+.artifact-policy.json
