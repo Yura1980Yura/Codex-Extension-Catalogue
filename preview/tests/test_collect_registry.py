@@ -18,6 +18,8 @@ class RegistryCollection(unittest.TestCase):
         write(self.source/'inventory.json',{'skills':{},'projects':[str(self.extra)]})
         self.registry=self.home/'.codex/.codex-global-state.json'
         self.roots=[]
+        self.rpc_patch=patch('project_registry.request', side_effect=RuntimeError('project/list: -32601 Method not found'))
+        self.rpc_patch.start();self.addCleanup(self.rpc_patch.stop)
 
     def run_collect(self):
         def refresh(directory,home,cwd,roots,*args):

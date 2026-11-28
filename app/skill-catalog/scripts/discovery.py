@@ -24,7 +24,7 @@ def executable(explicit: str | None = None) -> str:
     raise FileNotFoundError("Codex executable not found; set codex_executable in settings.json")
 
 
-def request(method, params, explicit=None, timeout=35, codex_home=None, process_cwd=None):
+def request(method, params, explicit=None, timeout=35, codex_home=None, process_cwd=None, experimental=False):
     """One documented app-server request, without creating a model turn."""
     environment = dict(os.environ)
     if codex_home is not None:
@@ -64,7 +64,10 @@ def request(method, params, explicit=None, timeout=35, codex_home=None, process_
                 return message["result"]
 
     try:
-        info = call(1, "initialize", {"clientInfo": {"name": "skill_catalog", "version": "1.0.0"}})
+        initialize = {"clientInfo": {"name": "skill_catalog", "version": "1.0.0"}}
+        if experimental:
+            initialize['capabilities'] = {'experimentalApi': True}
+        info = call(1, "initialize", initialize)
         send({"method": "initialized"})
         result = call(2, method, params)
         return result, info.get("userAgent")

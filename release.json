@@ -1,8 +1,8 @@
 {
   "name": "Codex Extension Catalogue",
-  "version": "3.11.3",
+  "version": "3.11.4",
   "status": "current",
-  "date": "2026-11-14",
+  "date": "2026-11-29",
   "entry": "launch.py",
   "interface": "preview/",
   "legacy_interface": "app/manager/",

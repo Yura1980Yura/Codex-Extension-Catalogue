@@ -67,7 +67,8 @@ def collect(settings, work):
         for name in ('inventory.json', 'user.json', 'settings.json', 'history.jsonl', 'connection-checks.json'):
             if (data/name).exists():
                 shutil.copy2(data/name, snapshot/name)
-        registry, registry_warning = registered_projects(home, connections.project_id)
+        registry, registry_warning = registered_projects(home, connections.project_id,
+            explicit=settings.get('codex_executable') or read(data/'settings.json', {}).get('codex_executable'))
         previous = read(work/'snapshot.json', {})
         projects = ([dict(p) for p in previous.get('projects', []) if p.get('source') == 'codex']
                     if registry_warning else merge_projects([], registry))

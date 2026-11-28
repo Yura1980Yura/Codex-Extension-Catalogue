@@ -30,7 +30,8 @@ class Current(unittest.TestCase):
             with self.assertRaises(ValueError):self.service.open_project({'id':'C:/unrelated'})
     def test_names_follow_codex_without_merging_distinct_folders(self):
         write(self.home/'.codex/.codex-global-state.json',{'local-projects':{'x':{'name':'Game','rootPaths':[str(self.folder),'C:/other-access']}}})
-        registry,warning=registered_projects(self.home,lambda p:'game')
+        with patch('project_registry.request',side_effect=RuntimeError('project/list: -32601 Method not found')):
+            registry,warning=registered_projects(self.home,lambda p:'game')
         self.assertIsNone(warning)
         merged=merge_projects([{'id':'old','name':'Old label','path':str(self.folder)},{'id':'other','name':'Game','path':str(self.root/'other')}],registry)
         self.assertEqual(len(merged),1);self.assertEqual(merged[0]['name'],'Game');self.assertEqual(merged[0]['source'],'codex')
