@@ -9,18 +9,22 @@ import shutil
 import subprocess
 import threading
 import time
+import warnings
 
 
 def executable(explicit: str | None = None) -> str:
-    if explicit:
-        if not Path(explicit).is_file():
-            raise FileNotFoundError(explicit)
+    if explicit and Path(explicit).is_file():
         return explicit
     # Desktop's current PATH entry precedes the standalone CLI, where present.
     for name in ("codex.exe", "codex"):
         found = shutil.which(name)
         if found:
+            if explicit:
+                warnings.warn(f"Configured Codex executable no longer exists: {explicit}. Using {found} from PATH.",
+                              RuntimeWarning, stacklevel=2)
             return found
+    if explicit:
+        raise FileNotFoundError(f"Configured Codex executable no longer exists: {explicit}; no Codex found on PATH")
     raise FileNotFoundError("Codex executable not found; set codex_executable in settings.json")
 
 

@@ -168,7 +168,10 @@ def collect(settings, work):
                     confirmed = any(o.get('kind') == 'discovery' for o in component.get('observations', []))
                     component['installed'] = bool(component.get('installed') and confirmed)
                     if component.get('file_found') and not confirmed and not component.get('managed_package'):
-                        component['basis'] = 'Файл найден. Codex не подтвердил доступность при последней сверке.'
+                        if inventory.get('discovery_status') == 'unavailable':
+                            component['basis'] = 'Файл найден. Проверка доступности в Codex недоступна.'
+                        else:
+                            component['basis'] = 'Файл найден. Codex не вернул навык в проверенных папках.'
         from repository_discovery import discover
         repository_discovery = discover(addons, instructions, read(data/'settings.json', {}), work)
         stamp = datetime.now(timezone.utc).isoformat()

@@ -241,7 +241,8 @@ def install(bundle=ROOT,home=None,offline=False,codex=None,desktop=None,docs=Non
         if not target.exists():target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
     settings=read_json(data/"settings.json",{})
     settings.setdefault("documentation_root",str(documents))
-    if executable: settings["codex_executable"]=executable
+    if codex and Path(codex).is_file():
+        settings["codex_executable"]=executable
     atomic_json(data/"settings.json",settings)
     skill_result=install_skill(runtime/"app/skill-catalog",Path(paths["home"]),update_instructions=False)
     meta=read(Path(paths["skill"])/"installation.json")

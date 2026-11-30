@@ -11,6 +11,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import deployment as d
+import discovery
 
 
 class Deployment(unittest.TestCase):
@@ -67,6 +68,21 @@ class Deployment(unittest.TestCase):
         with patch('discovery.executable',side_effect=FileNotFoundError('missing')):
             with self.assertRaises(FileNotFoundError):d.install(ROOT,home=self.home)
         self.assertFalse(Path(d.locations(self.home)['runtime']).exists())
+
+    def test_automatic_codex_discovery_does_not_pin_executable(self):
+        with patch('discovery.executable', return_value=str(self.home/'codex.exe')):
+            result=d.install(ROOT,home=self.home)
+        self.assertNotIn('codex_executable',d.read(Path(result['data'])/'settings.json'))
+
+    def test_stale_codex_path_falls_back_to_path(self):
+        stale=str(self.home/'retired'/'codex.exe')
+        current=str(self.home/'current'/'codex.exe')
+        with patch('discovery.shutil.which', return_value=current):
+            with self.assertWarnsRegex(RuntimeWarning, 'no longer exists'):
+                self.assertEqual(discovery.executable(stale), current)
+        with patch('discovery.shutil.which', return_value=None):
+            with self.assertRaisesRegex(FileNotFoundError, 'no Codex found on PATH'):
+                discovery.executable(stale)
 
     def test_legacy_name_upgrade_keeps_paths_and_data_and_renames_launcher(self):
         result=self.install();runtime=Path(result['installed']);work=Path(result['work'])
