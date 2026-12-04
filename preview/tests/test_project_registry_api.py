@@ -53,6 +53,16 @@ class ProjectRegistryAPI(unittest.TestCase):
         self.assertEqual(rows, [])
         self.assertIsNone(warning)
 
+    def test_native_aliases_share_one_card_and_keep_all_access_folders(self):
+        rows = [{'id':'first','name':'Project','roots':[{'path':str(self.folder)}, {'path':str(self.home/'docs')}]},
+                {'id':'second','name':'Alias','roots':[{'path':str(self.folder)}, {'path':str(self.home/'tools')}]}]
+        projects, warning = registered_projects(self.home, self.key,
+            request_fn=lambda *a, **k: ({'data':rows}, 'client'))
+        self.assertIsNone(warning)
+        self.assertEqual(len(projects), 1)
+        self.assertEqual({r['id'] for r in projects[0]['registrations']}, {'first','second'})
+        self.assertEqual(projects[0]['additional_folders'], [str(self.home/'docs'), str(self.home/'tools')])
+
     def test_unavailable_native_registry_reports_stale_source_instead_of_legacy_success(self):
         def unavailable(*args, **kwargs):
             raise TimeoutError('unavailable')

@@ -3,6 +3,7 @@ from runtime_paths import codex_dir
 from pathlib import Path
 import json
 from discovery import request
+from model import norm
 
 
 def registered_projects(home, project_id, explicit=None, request_fn=None):
@@ -33,7 +34,7 @@ def registered_projects(home, project_id, explicit=None, request_fn=None):
                     'available': folder.is_dir(), 'additional_folders': [r['path'] for r in roots[1:]]})
             cursor = page.get('nextCursor')
             if cursor is None:
-                return projects, None
+                return merge_projects([], projects), None
             if not isinstance(cursor, str) or not cursor or cursor in cursors:
                 raise ValueError('Invalid project cursor')
             cursors.add(cursor)
@@ -76,4 +77,15 @@ def legacy_projects(home, project_id):
 
 def merge_projects(existing, registry):
     # Only the native registry establishes project membership, names and order.
-    return [dict(p) for p in registry]
+    grouped = {}
+    for row in registry:
+        key = norm(row['path'])
+        item = grouped.setdefault(key, {**row, 'registrations': [], 'additional_folders': []})
+        registrations = row.get('registrations') or [{'id': row.get('codex_id'), 'name': row['name']}]
+        for registration in registrations:
+            if registration not in item['registrations']:
+                item['registrations'].append(registration)
+        for directory in row.get('additional_folders', []):
+            if directory not in item['additional_folders']:
+                item['additional_folders'].append(directory)
+    return list(grouped.values())

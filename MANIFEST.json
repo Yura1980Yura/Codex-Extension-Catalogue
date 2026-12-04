@@ -1,5 +1,5 @@
 {
-  "bundle_id": "6f36041feec60fb192b231715283355a4752ac4a566ef2f004ca8157601950b5",
+  "bundle_id": "3652f500ae033b3bb9748de6d6c1c47d7ad6cd32ac08a7772ce0b550679b47b0",
   "date": "2026-11-29",
   "source_revision": "v3.11.4",
   "files": {
@@ -95,7 +95,7 @@
     "preview/package.json": "b2d3e995af90ff07c493d4223fc85e5adf6ba26510c9ea0fd02765ee75a0d11e",
     "preview/presentation.py": "3c7f0ca3cbaa174e74fd2fddfc7ab066e4404186daa598c57424f4d151256522",
     "preview/project_folders.py": "0c55729057e65e7515f67d8a28e9d94113013da7395eb0148c90abfd6196a15c",
-    "preview/project_registry.py": "544acf21e693a982cfb2feae6cbc340fae7964f1cdb0107a5c69dce724926245",
+    "preview/project_registry.py": "4a30500c4dbeeabf9f16c286f2f9c1587836f00897e7baf487b9c07c069635d6",
     "preview/README.md": "322904cd57bb719b54887a6afad6456cec67448f36e1ead328c9e649406dc9a9",
     "preview/repository_discovery.py": "e24dc7369d72352ef1ff51281e71cad4f79d2eaeeef93c6cf5ef71d434f8b5a3",
     "preview/runtime_paths.py": "31d8e396adc1cca780e394aeca36bf5a33b25686f0601430370d79f89f4b4748",
@@ -134,7 +134,7 @@
     "preview/tests/test_model.py": "17f1fdc53ca0f8c7e12b7fc10fcb7d3850ac825394361496c36b05065e578579",
     "preview/tests/test_presentation.py": "991974d43a9cce6afa536fd0a046b01f9400364bcb308ac324e6488ec21c074e",
     "preview/tests/test_project_folders.py": "57afe2aabac068a491380c2d0b0152efd6e3785d2fced70ebfd42eb675d3f906",
-    "preview/tests/test_project_registry_api.py": "cd261d67d0e357fdc6894833ba6d9fc28f0a07f91dccf227f6cb238d23221cf1",
+    "preview/tests/test_project_registry_api.py": "8c1d5a3f17babc79e90962c763a8253ded086949e7f8455b8b270b27e949d93d",
     "preview/tests/test_repository_discovery.py": "4fc9486602bb20eaa83f583bdcd51b4b97c3d3c8a8f408055cf9983e567641ee",
     "preview/tests/test_server.py": "8f8d8a0fbd5772f0803c1f5d227af0d136975009c4251ba0a03173f65a660b19",
     "preview/tests/test_skill_activation.py": "c9d130afba73c4d630818e27663b804a697a2cfdd7bdc15e6fbc8867b361cebf",
